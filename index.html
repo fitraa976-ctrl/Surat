@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Untuk Lija Sayangnya Aidil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f4efe6;
+      --paper-card: #faf6ee;
+      --ink-main: #2f2a24;
+      --ink-muted: #6e655b;
+      --accent-wax: #8c3b32;
+      --border-paper: #e2d9c8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      background-image: 
+        radial-gradient(rgba(139, 119, 92, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(139, 119, 92, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Gerbang Awal */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 50;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-paper);
+      box-shadow: 0 20px 50px rgba(47, 42, 36, 0.08);
+      padding: 56px 36px;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .envelope-title {
+      font-size: 2.25rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.35;
+      margin-bottom: 36px;
+      color: var(--ink-main);
+    }
+
+    .wax-btn {
+      background-color: var(--accent-wax);
+      color: #faf6ee;
+      border: none;
+      padding: 14px 34px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(140, 59, 50, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wax-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Kontrol Musik Pojok Kanan Atas */
+    #music-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--paper-card);
+      border: 1px solid var(--border-paper);
+      color: var(--ink-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 1s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    #music-toggle.visible {
+      opacity: 1;
+    }
+
+    /* Kontainer Kertas Surat Utama */
+    .letter-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px 120px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    .letter-wrapper.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-paper {
+      background: var(--paper-card);
+      border: 1px solid var(--border-paper);
+      box-shadow: 0 12px 40px rgba(47, 42, 36, 0.06);
+      padding: 56px 48px;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      .letter-paper {
+        padding: 36px 24px;
+      }
+    }
+
+    .letter-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .letter-salutation {
+      font-size: 1.85rem;
+      font-style: italic;
+      margin-bottom: 28px;
+      color: var(--ink-main);
+    }
+
+    /* Animasi Scroll untuk Paragraf & Penutup */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-body p {
+      font-size: 1.32rem;
+      line-height: 1.85;
+      margin-bottom: 24px;
+      color: var(--ink-main);
+    }
+
+    .letter-signoff {
+      margin-top: 44px;
+      font-size: 1.35rem;
+    }
+
+    .signature {
+      font-style: italic;
+      font-size: 1.65rem;
+      margin-top: 8px;
+      color: var(--accent-wax);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Backsound -->
+  <audio id="bgm" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Mute/Unmute -->
+  <button id="music-toggle" onclick="toggleMusic()">♫ Bernaung</button>
+
+  <!-- Gerbang Awal -->
+  <div id="splash-screen">
+    <div class="envelope-card">
+      <h1 class="envelope-title">Untuk Lija Sayangnya Aidil</h1>
+      <button class="wax-btn" onclick="openLetter()">Buka Surat</button>
+    </div>
+  </div>
+
+  <!-- Isi Surat -->
+  <main class="letter-wrapper" id="letter-wrapper">
+    <article class="letter-paper">
+      <div class="letter-date">6 Desember 2026</div>
+      <div class="letter-salutation">Hallo bayik aku...</div>
+
+      <div class="letter-body" id="letter-body">
+        <p class="reveal-item">Pesan ini aku buat khusus untuk kamu, wanita aku. Baca sampai akhir ya. Aku nggak tahu kapan tepatnya kamu bakal nemuin dan baca tulisan ini—entah sehari setelah aku balikin tab-nya, sebulan lagi, setahun lagi, atau bahkan nanti ketika kita udah nikah, hehehe.</p>
+        
+        <p class="reveal-item">Aku mau cerita banyak di surat ini tentang perjalanan kita yang panjang ini. Nggak terasa ya, kita udah hampir setahun bareng.</p>
+        
+        <p class="reveal-item">Sayang, aku mau ucapin terima kasih sebanyak-banyaknya dan seluas-luasnya untuk kamu, wanita aku, yang masih setia nemenin aku. Nggak hanya di keadaan yang senang dan bahagia, tapi di titik terbawah pun kamu selalu ada di samping aku. Makasih banyak ya, sayang.</p>
+
+        <p class="reveal-item">Di surat ini juga aku ingin menyampaikan permintaan maaf yang sebesar-besarnya untuk semua kesalahan dan kekhilafan aku—baik yang disengaja maupun yang di luar kendali aku—yang bikin kamu marah, risih, sebel, kecewa, dan perasaan nggak enak lainnya. Maafin aku ya, sayang.</p>
+
+        <p class="reveal-item">Perjalanan yang panjang ini rasanya nyimpan banyak hal yang pengen aku ceritain ke kamu tentang bagaimana perasaan aku, dan aku juga pengen denger bagaimana perasaan kamu di titik ini. Mungkin di hari yang dekat kita akan bisa membicarakan perasaan ini dengan baik dan indah, tapi izinkan aku cerita lewat surat ini lebih dulu.</p>
+
+        <p class="reveal-item">Sayang, maafin aku ya... semua perlakuan aku yang kadang kurang enak di kamu nggak lain dan nggak bukan karena sayangnya aku ke kamu. Dalam perjalanan ini, kamu pasti ngerasain sifat aku yang begitu pencemburu terhadap lawan jenis. Yap, sebegitu cemburunya aku sama siapa pun yang dekat sama kamu, tapi aku nggak bisa berbuat banyak untuk hal itu. Karena aku takut sifatku malah mengganggu kamu, akhirnya aku hanya bisa bercerita di kesepian—lewat sebuah buku dan lagu sebagai pereda cemburu aku.</p>
+
+        <p class="reveal-item">Aku sayang kamu, aku mau bahagiain kamu. Semua usaha yang aku jalanin sekarang selalu aku niatkan untuk tiga hal spesial: Allah, orang tua, dan kamu.</p>
+
+        <p class="reveal-item">Tapi aku nggak tahu kenapa, di perjalanan ini aku selalu merasa cemas dengan keadaan kamu dan hal-hal yang berhubungan sama kamu. Aku takut kecemasan aku mengganggu kehidupan kamu, jadi aku hanya bisa menyampaikannya secara tersirat lewat kabar yang kamu kasih. Aku cemas sama keadaan kamu, lingkungan pertemanan kamu, sampai organisasi yang kamu jalanin. Rasanya aku belum pantas buat nyatain itu secara blak-blakan, tapi sungguh, itu lagi-lagi cuma bentuk kasih sayang aku ke kamu. Maafin cara aku nunjukin cinta ke kamu dengan cara seperti ini ya...</p>
+
+        <p class="reveal-item">Aku mau kita tetap bersama—bersama, bersama, dan bersama untuk apa pun ke depannya. Di titik sukses aku nanti, harus ada kamu. Kita perbaiki hal-hal yang kurang jadi lebih baik ya. Kita bangun hubungan ini jadi jauh lebih kuat dengan saling memahami lewat komunikasi yang baik.</p>
+
+        <p class="reveal-item">Kelemahan aku hanyalah rasa cemas yang besar pada orang-orang tersayang aku. Tapi aku pasti selalu usahakan yang terbaik buat kamu, sayang. <em>Love you, and always love you.</em></p>
+      </div>
+
+      <div class="letter-signoff reveal-item" id="signoff">
+        <div>Dari aku yang selalu sayang kamu,</div>
+        <div class="signature">— Aidil "sayangnya Lija"</div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const audio = document.getElementById('bgm');
+    const splash = document.getElementById('splash-screen');
+    const wrapper = document.getElementById('letter-wrapper');
+    const toggleBtn = document.getElementById('music-toggle');
+
+    function fadeInAudio(targetAudio, duration = 3000) {
+      targetAudio.volume = 0;
+      targetAudio.play().catch(err => console.log("Audio play prevented:", err));
+      
+      const stepTime = 50;
+      const steps = duration / stepTime;
+      const volumeStep = 0.85 / steps;
+
+      const fade = setInterval(() => {
+        if (targetAudio.volume + volumeStep < 0.85) {
+          targetAudio.volume += volumeStep;
+        } else {
+          targetAudio.volume = 0.85;
+          clearInterval(fade);
+        }
+      }, stepTime);
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      items.forEach((item, index) => {
+        // Beri sedikit jeda berurutan untuk elemen yang langsung terlihat di layar pertama
+        const rect = item.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          setTimeout(() => {
+            item.classList.add('show');
+          }, 500 + (index * 350));
+        } else {
+          observer.observe(item);
+        }
+      });
+    }
+
+    function openLetter() {
+      fadeInAudio(audio, 3000);
+
+      splash.classList.add('hidden');
+      wrapper.classList.add('active');
+      toggleBtn.classList.add('visible');
+
+      setTimeout(() => {
+        initScrollReveal();
+      }, 300);
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play();
+        toggleBtn.textContent = "♫ Bernaung";
+      } else {
+        audio.pause();
+        toggleBtn.textContent = "✕ Dijeda";
+      }
+    }
+  </script>
+</body>
+</html>
